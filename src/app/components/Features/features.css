@@ -1,0 +1,274 @@
+/* -------- Fonts -------- */
+@font-face {
+  font-family: "Syne";
+  src: url(../../assets/Fonts/syne/OTF/Syne-Regular.otf);
+}
+@font-face {
+  font-family: "Inter";
+  src: url(../../assets/Fonts/inter/Inter-Regular.otf);
+}
+
+/* -------- Features Section -------- */
+.features {
+  width: 100%;
+  max-width: 1440px;
+  margin: auto;
+  min-height: 100vh; /* Always full screen */
+  background: #f4f6f7;
+}
+
+/* -------- Frame Styles -------- */
+.frame-43 {
+  display: flex;
+  width: 100%;
+  max-width: 1440px;
+  padding: 109px 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.frame-42 {
+  display: flex;
+  width: 1328px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 81px;
+}
+
+.frame-41 {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.frame-40 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+}
+
+.frame-29 {
+  display: flex;
+  padding: 10px 20px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border-radius: 5px;
+  background: var(--Accent-Primary, #645bff);
+}
+
+.frame-29 p {
+  color: #fff;
+  font-family: Syne;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.72px;
+}
+
+.frame-41 h1 {
+  color: #000;
+  font-family: Syne;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 35px;
+  letter-spacing: -0.96px;
+}
+
+.frame-41 p {
+  color: #000;
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 19px;
+  letter-spacing: -0.15px;
+}
+
+/* -------- Infinite Slider Desktop -------- */
+.cards-slider-wrapper {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+}
+
+.cards-slider {
+  display: flex;
+  gap: 50px;
+  animation: scroll 30s linear infinite;
+}
+
+.card1-maincontainer {
+  flex: 0 0 auto;
+  width: 694px;
+  height: 320px;
+  padding: 21px 25px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border-radius: 10px;
+  border-top: 10px solid var(--Accent-Primary, #645bff);
+  background: #fff;
+  box-shadow: 1px 1px 4px 0 rgba(0, 0, 0, 0.15);
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* -------- Inner Frames -------- */
+.frame32 {
+  display: flex;
+  width: 634px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.frame-30 {
+  display: flex;
+  width: 241px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.frame31 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  align-self: stretch;
+}
+
+.frame-28 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  align-self: stretch;
+}
+
+.frame-28 h3 {
+  color: var(--Accent-Primary, #645bff);
+  font-family: Syne;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 35px;
+  letter-spacing: -0.96px;
+}
+
+.frame-28 p {
+  color: #000;
+  font-family: Inter;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 17px;
+  letter-spacing: -0.26px;
+}
+
+.main-container-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.main-container-btn p {
+  color: var(--Neutral-Primary, #051023);
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 19px;
+  letter-spacing: -0.15px;
+}
+
+/* -------- Responsive -------- */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .frame-42 {
+    width: 95%;
+  }
+
+  .frame-41 {
+    width: 100%;
+  }
+
+  .cards-slider {
+    gap: 30px;
+  }
+  .card1-maincontainer {
+    width: 500px;
+    height: auto;
+  }
+}
+
+/* Mobiles */
+@media (max-width: 768px) {
+  .frame-42 {
+    width: 100%;
+    padding: 0 20px;
+  }
+
+  .frame-41 h1 {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .frame-41 p {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .cards-slider-wrapper {
+    overflow: hidden; /* ✅ Extra cards hide */
+    width: 100%;
+    max-height: calc(320px * 4 + 60px); /* ✅ Sirf 4 cards visible */
+  }
+
+  /* Stop animation on mobile */
+  .cards-slider {
+    display: grid;
+    grid-template-columns: 1fr; /* ✅ 1 card per row */
+    gap: 20px;
+    animation: none !important;
+  }
+
+  .card1-maincontainer {
+    width: 100%;
+    height: auto;
+    flex-direction: column;
+    text-align: left;
+  }
+
+  /* Hide images on mobile */
+  .main-card-home-img {
+    display: none;
+  }
+
+  .frame32 {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .frame-28 h3 {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .frame-28 p {
+    font-size: 12px;
+    line-height: 16px;
+  }
+}
